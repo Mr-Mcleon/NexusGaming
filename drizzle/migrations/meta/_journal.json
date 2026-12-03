@@ -57,6 +57,13 @@
       "when": 1796303662324,
       "tag": "0007_community_backend",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796303720979,
+      "tag": "0008_community_revoke_anon_grants",
+      "breakpoints": true
     }
   ]
 }

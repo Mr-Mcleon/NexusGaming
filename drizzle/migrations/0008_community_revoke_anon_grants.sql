@@ -1,0 +1,3 @@
+REVOKE ALL PRIVILEGES ON public.communities, public.community_members, public.community_channels, public.community_invites, public.channel_messages FROM anon, public;
+REVOKE EXECUTE ON FUNCTION public.community_role(uuid, uuid), public.is_community_member(uuid, uuid), public.channel_community_id(uuid), public.create_community(text, text, text, boolean), public.accept_community_invite(text), public.set_community_member_role(uuid, uuid, text) FROM public, anon;
+GRANT EXECUTE ON FUNCTION public.community_role(uuid, uuid), public.is_community_member(uuid, uuid), public.channel_community_id(uuid), public.create_community(text, text, text, boolean), public.accept_community_invite(text), public.set_community_member_role(uuid, uuid, text) TO authenticated, service_role;
