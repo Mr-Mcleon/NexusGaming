@@ -24,6 +24,7 @@ export type Database = {
           requirement_type: string
           requirement_value: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description: string
@@ -53,6 +54,7 @@ export type Database = {
           metadata: Json | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           activity_type: string
           created_at?: string
@@ -86,6 +88,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           blocked_user_id: string
           created_at?: string
@@ -113,6 +116,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           duration?: number
@@ -146,6 +150,7 @@ export type Database = {
           joined_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           conversation_id: string
           id?: string
@@ -174,6 +179,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -195,12 +201,13 @@ export type Database = {
           installed: boolean
           last_played_at: string | null
           linked_account_id: string | null
-          metadata: Json
+          metadata: NonNullable<Json>
           platform: string
           playtime_minutes: number
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cover_image_url?: string | null
           external_id?: string | null
@@ -209,7 +216,7 @@ export type Database = {
           installed?: boolean
           last_played_at?: string | null
           linked_account_id?: string | null
-          metadata?: Json
+          metadata?: NonNullable<Json>
           platform: string
           playtime_minutes?: number
           title: string
@@ -223,7 +230,7 @@ export type Database = {
           installed?: boolean
           last_played_at?: string | null
           linked_account_id?: string | null
-          metadata?: Json
+          metadata?: NonNullable<Json>
           platform?: string
           playtime_minutes?: number
           title?: string
@@ -254,6 +261,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           friend_id: string
@@ -282,6 +290,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content?: string | null
           created_at?: string
@@ -323,6 +332,7 @@ export type Database = {
           id: string
           image_url: string
         }
+        ComputedFields: never
         Insert: {
           caption?: string | null
           created_at?: string
@@ -365,6 +375,7 @@ export type Database = {
           tags: string[] | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           cover_image_url?: string | null
           created_at?: string
@@ -403,18 +414,19 @@ export type Database = {
           display_name: string | null
           id: string
           last_synced_at: string | null
-          metadata: Json
+          metadata: NonNullable<Json>
           platform: string
           platform_user_id: string | null
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
           id?: string
           last_synced_at?: string | null
-          metadata?: Json
+          metadata?: NonNullable<Json>
           platform: string
           platform_user_id?: string | null
           updated_at?: string
@@ -425,7 +437,7 @@ export type Database = {
           display_name?: string | null
           id?: string
           last_synced_at?: string | null
-          metadata?: Json
+          metadata?: NonNullable<Json>
           platform?: string
           platform_user_id?: string | null
           updated_at?: string
@@ -445,6 +457,7 @@ export type Database = {
           read_at: string | null
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           conversation_id: string
@@ -489,6 +502,7 @@ export type Database = {
           user_id: string
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           bio?: string | null
@@ -529,11 +543,12 @@ export type Database = {
           overall: string
           pass_count: number
           ran_as_admin: boolean
-          results: Json
+          results: NonNullable<Json>
           total_count: number
           user_id: string
           warn_count: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           fail_count?: number
@@ -541,7 +556,7 @@ export type Database = {
           overall: string
           pass_count?: number
           ran_as_admin?: boolean
-          results?: Json
+          results?: NonNullable<Json>
           total_count?: number
           user_id: string
           warn_count?: number
@@ -553,7 +568,7 @@ export type Database = {
           overall?: string
           pass_count?: number
           ran_as_admin?: boolean
-          results?: Json
+          results?: NonNullable<Json>
           total_count?: number
           user_id?: string
           warn_count?: number
@@ -573,6 +588,7 @@ export type Database = {
           sale_price: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email_claim_token?: string | null
@@ -614,6 +630,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           conversation_id: string
           id?: string
@@ -643,6 +660,7 @@ export type Database = {
           unlocked_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           achievement_id: string
           id?: string
@@ -676,6 +694,7 @@ export type Database = {
           play_time_minutes: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           added_at?: string
           game_id: string
@@ -713,6 +732,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -738,6 +758,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           desktop_notifications_enabled?: boolean | null
@@ -767,6 +788,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           added_at?: string
           game_id: string
@@ -798,6 +820,7 @@ export type Database = {
           target_price: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           game_id: string
@@ -833,6 +856,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -874,7 +898,7 @@ export type Database = {
         Returns: boolean
       }
       get_friend_leaderboard: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           achievement_count: number
           avatar_url: string
