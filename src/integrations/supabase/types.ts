@@ -103,6 +103,48 @@ export type Database = {
         }
         Relationships: []
       }
+      channel_messages: {
+        Row: {
+          channel_id: string
+          content: string
+          created_at: string
+          file_name: string | null
+          file_type: string | null
+          file_url: string | null
+          id: string
+          sender_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          channel_id: string
+          content: string
+          created_at?: string
+          file_name?: string | null
+          file_type?: string | null
+          file_url?: string | null
+          id?: string
+          sender_id: string
+        }
+        Update: {
+          channel_id?: string
+          content?: string
+          created_at?: string
+          file_name?: string | null
+          file_type?: string | null
+          file_url?: string | null
+          id?: string
+          sender_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "channel_messages_channel_id_fkey"
+            columns: ["channel_id"]
+            isOneToOne: false
+            referencedRelation: "community_channels"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       cloud_clips: {
         Row: {
           created_at: string
@@ -142,6 +184,154 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      communities: {
+        Row: {
+          created_at: string
+          description: string | null
+          icon: string | null
+          id: string
+          is_public: boolean
+          name: string
+          owner_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          description?: string | null
+          icon?: string | null
+          id?: string
+          is_public?: boolean
+          name: string
+          owner_id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          icon?: string | null
+          id?: string
+          is_public?: boolean
+          name?: string
+          owner_id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      community_channels: {
+        Row: {
+          community_id: string
+          created_at: string
+          id: string
+          name: string
+          position: number
+          type: string
+        }
+        ComputedFields: never
+        Insert: {
+          community_id: string
+          created_at?: string
+          id?: string
+          name: string
+          position?: number
+          type?: string
+        }
+        Update: {
+          community_id?: string
+          created_at?: string
+          id?: string
+          name?: string
+          position?: number
+          type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "community_channels_community_id_fkey"
+            columns: ["community_id"]
+            isOneToOne: false
+            referencedRelation: "communities"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      community_invites: {
+        Row: {
+          community_id: string
+          created_at: string
+          created_by: string
+          expires_at: string | null
+          id: string
+          invite_code: string
+          is_active: boolean
+          max_uses: number | null
+          uses: number
+        }
+        ComputedFields: never
+        Insert: {
+          community_id: string
+          created_at?: string
+          created_by: string
+          expires_at?: string | null
+          id?: string
+          invite_code?: string
+          is_active?: boolean
+          max_uses?: number | null
+          uses?: number
+        }
+        Update: {
+          community_id?: string
+          created_at?: string
+          created_by?: string
+          expires_at?: string | null
+          id?: string
+          invite_code?: string
+          is_active?: boolean
+          max_uses?: number | null
+          uses?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "community_invites_community_id_fkey"
+            columns: ["community_id"]
+            isOneToOne: false
+            referencedRelation: "communities"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      community_members: {
+        Row: {
+          community_id: string
+          id: string
+          joined_at: string
+          role: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          community_id: string
+          id?: string
+          joined_at?: string
+          role?: string
+          user_id: string
+        }
+        Update: {
+          community_id?: string
+          id?: string
+          joined_at?: string
+          role?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "community_members_community_id_fkey"
+            columns: ["community_id"]
+            isOneToOne: false
+            referencedRelation: "communities"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       conversation_participants: {
         Row: {
@@ -880,6 +1070,11 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      accept_community_invite: {
+        Args: { _invite_code: string }
+        Returns: string
+      }
+      channel_community_id: { Args: { _channel_id: string }; Returns: string }
       claim_sale_notification_email: {
         Args: { _notification_id: string }
         Returns: {
@@ -888,6 +1083,34 @@ export type Database = {
           sale_price: number
           user_id: string
         }[]
+      }
+      community_role: {
+        Args: { _community_id: string; _user_id: string }
+        Returns: string
+      }
+      create_community: {
+        Args: {
+          _description?: string
+          _icon?: string
+          _is_public?: boolean
+          _name: string
+        }
+        Returns: {
+          created_at: string
+          description: string | null
+          icon: string | null
+          id: string
+          is_public: boolean
+          name: string
+          owner_id: string
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "communities"
+          isOneToOne: true
+          isSetofReturn: false
+        }
       }
       finish_sale_notification_email: {
         Args: {
@@ -935,6 +1158,10 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_community_member: {
+        Args: { _community_id: string; _user_id: string }
+        Returns: boolean
+      }
       is_conversation_participant: {
         Args: { _conversation_id: string; _user_id: string }
         Returns: boolean
@@ -958,6 +1185,10 @@ export type Database = {
         Returns: {
           user_id: string
         }[]
+      }
+      set_community_member_role: {
+        Args: { _community_id: string; _role: string; _user_id: string }
+        Returns: undefined
       }
       unlock_achievement_if_eligible: {
         Args: { achievement_id: string }
